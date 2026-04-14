@@ -1,0 +1,644 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:'Cairo',sans-serif;direction:rtl}
+.app-showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:24px;background:#0a0a0a;max-width:1400px;margin:0 auto}
+.section-title{grid-column:1/-1;color:#F5C400;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;border-bottom:1px solid #F5C40030;padding-bottom:8px;margin-top:8px}
+.phone{width:220px;height:440px;background:#111;border-radius:32px;border:2px solid #2a2a2a;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.8);flex-shrink:0}
+.phone-inner{width:100%;height:100%;overflow:hidden;position:relative;background:#0d0d0d}
+.status-bar{height:28px;background:inherit;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:relative;z-index:10}
+.status-time{color:#fff;font-size:11px;font-weight:700}
+.status-icons{display:flex;gap:4px;align-items:center}
+.status-icons span{color:#fff;font-size:10px}
+
+/* SPLASH */
+.splash{background:linear-gradient(160deg,#1a1400 0%,#0d0d0d 60%);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;width:300px;height:300px;background:radial-gradient(circle,#F5C40015 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-60%)}
+.splash-logo-ring{width:100px;height:100px;border-radius:50%;background:#F5C400;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:16px;box-shadow:0 0 0 8px #F5C40020,0 0 0 16px #F5C40010}
+.splash-logo-inner{width:80px;height:80px;border-radius:50%;background:#111;border:2px solid #222;display:flex;align-items:center;justify-content:center}
+.splash-body{width:52px;height:52px}
+.splash-name{color:#F5C400;font-family:'Tajawal',sans-serif;font-size:22px;font-weight:900;letter-spacing:1px}
+.splash-sub{color:#666;font-size:10px;margin-top:4px;letter-spacing:2px}
+.splash-tagline{position:absolute;bottom:40px;color:#444;font-size:10px;text-align:center}
+
+/* HOME */
+.home{background:#0d0d0d;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.home-header{padding:10px 14px 8px;display:flex;align-items:center;justify-content:space-between}
+.home-greet{color:#888;font-size:10px}
+.home-name{color:#fff;font-size:14px;font-weight:700}
+.notif-btn{width:28px;height:28px;border-radius:8px;background:#1a1a1a;border:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center}
+.notif-dot{width:6px;height:6px;background:#F5C400;border-radius:50%}
+.streak-bar{margin:0 14px;background:#1a1400;border:1px solid #F5C40030;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.streak-icon{font-size:18px}
+.streak-text{flex:1}
+.streak-label{color:#888;font-size:9px}
+.streak-val{color:#F5C400;font-size:13px;font-weight:700}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px;margin-bottom:10px}
+.stat-card{background:#141414;border:1px solid #222;border-radius:12px;padding:10px}
+.stat-icon{font-size:14px;margin-bottom:4px}
+.stat-val{color:#fff;font-size:16px;font-weight:700}
+.stat-lbl{color:#555;font-size:9px}
+.stat-bar{height:3px;background:#222;border-radius:2px;margin-top:6px}
+.stat-fill{height:100%;border-radius:2px;background:#F5C400}
+.section-head{padding:0 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sec-title{color:#fff;font-size:12px;font-weight:700}
+.sec-more{color:#F5C400;font-size:10px}
+.workout-card{margin:0 14px;background:#141414;border:1px solid #222;border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px}
+.wc-icon{width:40px;height:40px;border-radius:10px;background:#F5C40015;border:1px solid #F5C40030;display:flex;align-items:center;justify-content:center;font-size:18px}
+.wc-info{flex:1}
+.wc-name{color:#fff;font-size:12px;font-weight:600}
+.wc-meta{color:#555;font-size:9px;margin-top:2px}
+.wc-start{background:#F5C400;border-radius:8px;padding:6px 10px;color:#000;font-size:10px;font-weight:700}
+
+/* WORKOUT SCREEN */
+.workout-screen{background:#0d0d0d;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.w-hero{height:130px;background:linear-gradient(135deg,#1a1400,#0d0d0d);position:relative;overflow:hidden;flex-shrink:0}
+.w-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,#F5C40020,transparent 70%)}
+.w-hero-content{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end}
+.w-badge{background:#F5C400;border-radius:4px;padding:2px 8px;color:#000;font-size:9px;font-weight:700;display:inline-block;width:fit-content;margin-bottom:6px}
+.w-title{color:#fff;font-size:16px;font-weight:900}
+.w-meta{color:#aaa;font-size:9px;margin-top:2px}
+.w-tabs{display:flex;gap:4px;padding:10px 14px;border-bottom:1px solid #1a1a1a}
+.w-tab{color:#555;font-size:10px;padding:4px 10px;border-radius:6px;font-weight:600}
+.w-tab.active{background:#F5C400;color:#000}
+.exercises{padding:10px 14px;flex:1;overflow:hidden}
+.ex-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1a1a1a}
+.ex-num{width:24px;height:24px;border-radius:6px;background:#1a1a1a;border:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;color:#F5C400;font-size:10px;font-weight:700;flex-shrink:0}
+.ex-info{flex:1}
+.ex-name{color:#fff;font-size:11px;font-weight:600}
+.ex-sets{color:#555;font-size:9px}
+.ex-check{width:18px;height:18px;border-radius:5px;border:1.5px solid #333}
+.ex-check.done{background:#F5C400;border-color:#F5C400;display:flex;align-items:center;justify-content:center}
+.w-cta{margin:10px 14px;background:#F5C400;border-radius:12px;padding:12px;text-align:center;color:#000;font-size:13px;font-weight:900}
+
+/* PROGRESS */
+.progress-screen{background:#0d0d0d;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.prog-header{padding:10px 14px}
+.prog-title{color:#fff;font-size:16px;font-weight:900}
+.prog-sub{color:#555;font-size:10px}
+.ring-section{display:flex;justify-content:center;padding:10px 0}
+.ring-wrap{position:relative;width:100px;height:100px}
+.ring-wrap svg{width:100px;height:100px;transform:rotate(-90deg)}
+.ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ring-pct{color:#F5C400;font-size:20px;font-weight:900}
+.ring-lbl{color:#555;font-size:8px}
+.week-chart{padding:0 14px;margin-bottom:10px}
+.week-bars{display:flex;align-items:flex-end;gap:6px;height:60px;margin-bottom:4px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%}
+.bar{width:100%;border-radius:4px 4px 0 0;min-height:6px;transition:all .3s}
+.bar.active{background:#F5C400}
+.bar.done{background:#3a3000}
+.bar-day{color:#555;font-size:8px}
+.metrics-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 14px}
+.metric{background:#141414;border:1px solid #1e1e1e;border-radius:10px;padding:8px;text-align:center}
+.metric-icon{font-size:14px}
+.metric-val{color:#fff;font-size:13px;font-weight:700;margin-top:2px}
+.metric-lbl{color:#555;font-size:8px}
+.achievements{padding:10px 14px 0}
+.ach-row{display:flex;gap:8px;overflow:hidden}
+.ach-badge{background:#1a1400;border:1px solid #F5C40040;border-radius:10px;padding:8px;text-align:center;flex:1}
+.ach-emoji{font-size:18px}
+.ach-name{color:#F5C400;font-size:8px;font-weight:700;margin-top:2px}
+
+/* PROFILE */
+.profile-screen{background:#0d0d0d;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.prof-hero{background:linear-gradient(180deg,#1a1400 0%,#0d0d0d 100%);padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}
+.prof-avatar{width:56px;height:56px;border-radius:50%;background:#F5C400;display:flex;align-items:center;justify-content:center;border:3px solid #F5C400;overflow:hidden}
+.av-initials{color:#000;font-size:20px;font-weight:900}
+.prof-name{color:#fff;font-size:14px;font-weight:700}
+.prof-meta{color:#666;font-size:10px}
+.prof-stats{display:flex;gap:0;border:1px solid #222;border-radius:12px;overflow:hidden;margin:8px 0;width:100%}
+.ps-item{flex:1;padding:8px;text-align:center;border-left:1px solid #222}
+.ps-item:last-child{border-left:none}
+.ps-val{color:#F5C400;font-size:14px;font-weight:900}
+.ps-lbl{color:#555;font-size:8px}
+.prof-menu{padding:0 14px;flex:1}
+.menu-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #141414}
+.menu-icon{width:28px;height:28px;border-radius:8px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.menu-text{flex:1;color:#ccc;font-size:11px}
+.menu-arrow{color:#444;font-size:12px}
+
+/* NUTRITION */
+.nut-screen{background:#0d0d0d;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.nut-header{padding:10px 14px}
+.nut-title{color:#fff;font-size:16px;font-weight:900}
+.nut-date{color:#555;font-size:10px}
+.cal-ring{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#141414;margin:0 14px;border-radius:12px;border:1px solid #1e1e1e;margin-bottom:10px}
+.macro-bars{padding:0 14px;margin-bottom:10px}
+.macro-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.macro-name{color:#888;font-size:10px;width:40px;text-align:right}
+.macro-track{flex:1;height:6px;background:#1e1e1e;border-radius:3px}
+.macro-fill{height:100%;border-radius:3px}
+.macro-pct{color:#666;font-size:9px;width:28px}
+.meals-list{padding:0 14px}
+.meal-item{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#141414;border:1px solid #1e1e1e;border-radius:10px;margin-bottom:6px}
+.meal-emoji{font-size:20px}
+.meal-info{flex:1}
+.meal-name{color:#fff;font-size:11px;font-weight:600}
+.meal-cal{color:#555;font-size:9px}
+.meal-time{color:#F5C400;font-size:9px}
+.add-meal{margin:8px 14px;border:1.5px dashed #2a2a2a;border-radius:10px;padding:10px;text-align:center;color:#444;font-size:10px}
+
+/* NAV BAR */
+.nav-bar{height:52px;background:#111;border-top:1px solid #1e1e1e;display:flex;align-items:center;justify-content:space-around;padding:0 8px;flex-shrink:0}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.nav-icon{font-size:16px}
+.nav-label{font-size:8px;color:#444}
+.nav-item.active .nav-label{color:#F5C400}
+
+/* CHALLENGES */
+.chal-screen{background:#0d0d0d;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.chal-header{padding:10px 14px}
+.chal-banner{margin:0 14px;background:linear-gradient(135deg,#1a1400,#0a0800);border:1px solid #F5C40040;border-radius:14px;padding:14px;margin-bottom:10px;position:relative;overflow:hidden}
+.chal-banner::after{content:'🏆';position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:36px;opacity:.15}
+.chal-banner-title{color:#F5C400;font-size:13px;font-weight:900}
+.chal-banner-desc{color:#888;font-size:9px;margin-top:3px}
+.chal-progress{margin-top:10px}
+.chal-prog-bar{height:6px;background:#1a1a1a;border-radius:3px}
+.chal-prog-fill{height:100%;background:linear-gradient(90deg,#F5C400,#FFE066);border-radius:3px;width:65%}
+.chal-prog-label{display:flex;justify-content:space-between;color:#555;font-size:8px;margin-top:4px}
+.badges-row{padding:0 14px;margin-bottom:10px}
+.badges-grid{display:flex;gap:8px}
+.badge-card{flex:1;background:#141414;border:1px solid #1e1e1e;border-radius:12px;padding:10px;text-align:center}
+.badge-icon{font-size:22px}
+.badge-name{color:#ccc;font-size:9px;margin-top:4px}
+.badge-card.earned{border-color:#F5C40040;background:#1a1400}
+.badge-card.earned .badge-name{color:#F5C400}
+.daily-challenges{padding:0 14px}
+.dc-item{display:flex;align-items:center;gap:10px;background:#141414;border:1px solid #1e1e1e;border-radius:10px;padding:10px;margin-bottom:6px}
+.dc-icon{width:32px;height:32px;border-radius:8px;background:#1e1e00;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.dc-info{flex:1}
+.dc-name{color:#fff;font-size:11px;font-weight:600}
+.dc-pts{color:#555;font-size:9px}
+.dc-status{width:20px;height:20px;border-radius:50%;background:#F5C400;display:flex;align-items:center;justify-content:center;color:#000;font-size:10px;font-weight:700}
+.dc-status.pending{background:#1e1e1e;color:#555}
+
+/* LABEL */
+.screen-label{color:#555;font-size:9px;text-align:center;margin-top:8px;font-family:'Cairo',sans-serif;direction:rtl}
+</style>
+
+<div style="background:#0a0a0a;min-height:100vh;padding:20px">
+<div style="text-align:center;margin-bottom:24px">
+  <div style="display:inline-flex;align-items:center;gap:12px;background:#111;border:1px solid #F5C40030;border-radius:16px;padding:12px 24px">
+    <div style="width:36px;height:36px;background:#F5C400;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px">💪</div>
+    <div style="text-align:right">
+      <div style="color:#F5C400;font-family:'Tajawal',sans-serif;font-size:18px;font-weight:900">3ash Gym</div>
+      <div style="color:#555;font-size:10px">تصميم واجهة المستخدم — Fitness Mode</div>
+    </div>
+  </div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center">
+
+<!-- SPLASH -->
+<div>
+  <div class="phone">
+    <div class="phone-inner">
+      <div class="splash" style="height:100%">
+        <div class="splash-logo-ring">
+          <div class="splash-logo-inner">
+            <svg class="splash-body" viewBox="0 0 52 52" fill="none">
+              <circle cx="26" cy="26" r="25" fill="#F5C400"/>
+              <circle cx="26" cy="26" r="22" fill="#111" stroke="#333" stroke-width="1"/>
+              <ellipse cx="26" cy="20" rx="6" ry="8" fill="#F5C400"/>
+              <rect x="20" y="26" width="12" height="10" rx="2" fill="#F5C400"/>
+              <rect x="12" y="27" width="8" height="4" rx="2" fill="#F5C400"/>
+              <rect x="32" y="27" width="8" height="4" rx="2" fill="#F5C400"/>
+              <rect x="10" y="24" width="4" height="3" rx="1.5" fill="#F5C400"/>
+              <rect x="38" y="24" width="4" height="3" rx="1.5" fill="#F5C400"/>
+              <rect x="22" y="36" width="4" height="6" rx="2" fill="#F5C400"/>
+              <rect x="26" y="36" width="4" height="6" rx="2" fill="#F5C400"/>
+            </svg>
+          </div>
+        </div>
+        <div class="splash-name">عاش جيم</div>
+        <div class="splash-sub">3ASH GYM</div>
+        <div style="margin-top:10px;color:#333;font-size:10px">اللياقة ليست خيار — هي أسلوب حياة</div>
+        <div class="splash-tagline">
+          <div style="width:30px;height:3px;background:#F5C400;border-radius:2px;margin:0 auto 8px"></div>
+          <div>جاري التحميل...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">شاشة البداية</div>
+</div>
+
+<!-- HOME -->
+<div>
+  <div class="phone">
+    <div class="phone-inner" style="display:flex;flex-direction:column">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><span>📶</span><span>🔋</span></div></div>
+      <div class="home" style="flex:1;overflow:hidden">
+        <div class="home-header">
+          <div>
+            <div class="home-greet">صباح الخير،</div>
+            <div class="home-name">محمد 👋</div>
+          </div>
+          <div class="notif-btn"><div class="notif-dot"></div></div>
+        </div>
+        <div class="streak-bar">
+          <span class="streak-icon">🔥</span>
+          <div class="streak-text">
+            <div class="streak-label">سلسلة متواصلة</div>
+            <div class="streak-val">14 يوم 🏆</div>
+          </div>
+          <div style="color:#F5C400;font-size:10px;font-weight:700">استمر!</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👟</div>
+            <div class="stat-val">7,234</div>
+            <div class="stat-lbl">خطوة اليوم</div>
+            <div class="stat-bar"><div class="stat-fill" style="width:72%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-val">486</div>
+            <div class="stat-lbl">سعرة محروقة</div>
+            <div class="stat-bar"><div class="stat-fill" style="width:55%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💧</div>
+            <div class="stat-val">1.4L</div>
+            <div class="stat-lbl">ماء شربته</div>
+            <div class="stat-bar"><div class="stat-fill" style="width:47%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">😴</div>
+            <div class="stat-val">7.2h</div>
+            <div class="stat-lbl">ساعات النوم</div>
+            <div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div>
+          </div>
+        </div>
+        <div class="section-head">
+          <span class="sec-title">تمرين اليوم</span>
+          <span class="sec-more">عرض الكل</span>
+        </div>
+        <div class="workout-card">
+          <div class="wc-icon">💪</div>
+          <div class="wc-info">
+            <div class="wc-name">تمرين الصدر والترايسبس</div>
+            <div class="wc-meta">45 دقيقة • متوسط • 320 سعرة</div>
+          </div>
+          <div class="wc-start">ابدأ</div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item active"><span class="nav-icon">🏠</span><span class="nav-label" style="color:#F5C400">الرئيسية</span></div>
+        <div class="nav-item"><span class="nav-icon">💪</span><span class="nav-label">تمارين</span></div>
+        <div class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">إحصائيات</span></div>
+        <div class="nav-item"><span class="nav-icon">🍎</span><span class="nav-label">تغذية</span></div>
+        <div class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">حسابي</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">الصفحة الرئيسية</div>
+</div>
+
+<!-- WORKOUT -->
+<div>
+  <div class="phone">
+    <div class="phone-inner" style="display:flex;flex-direction:column">
+      <div class="status-bar" style="background:#1a1400"><span class="status-time">9:45</span><div class="status-icons"><span>📶</span><span>🔋</span></div></div>
+      <div class="workout-screen" style="flex:1">
+        <div class="w-hero">
+          <div class="w-hero-content">
+            <div class="w-badge">متوسط • 45 دقيقة</div>
+            <div class="w-title">تمرين الصدر والترايسبس</div>
+            <div class="w-meta">8 تمارين • ~320 سعرة حرارية</div>
+          </div>
+        </div>
+        <div class="w-tabs">
+          <div class="w-tab active">التمارين</div>
+          <div class="w-tab">التفاصيل</div>
+          <div class="w-tab">المؤشرات</div>
+        </div>
+        <div class="exercises">
+          <div class="ex-item">
+            <div class="ex-num">١</div>
+            <div class="ex-info"><div class="ex-name">بنش بريس بار</div><div class="ex-sets">4 جولات × 10 تكرار</div></div>
+            <div class="ex-check done">✓</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-num">٢</div>
+            <div class="ex-info"><div class="ex-name">دمبلز إنكلاين فلاي</div><div class="ex-sets">3 جولات × 12 تكرار</div></div>
+            <div class="ex-check done">✓</div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-num">٣</div>
+            <div class="ex-info"><div class="ex-name">ترايسبس كابل بوشداون</div><div class="ex-sets">3 جولات × 15 تكرار</div></div>
+            <div class="ex-check"></div>
+          </div>
+          <div class="ex-item">
+            <div class="ex-num">٤</div>
+            <div class="ex-info"><div class="ex-name">ديبس للصدر</div><div class="ex-sets">3 جولات × 12 تكرار</div></div>
+            <div class="ex-check"></div>
+          </div>
+        </div>
+        <div class="w-cta">▶ ابدأ التمرين الآن</div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span></div>
+        <div class="nav-item active"><span class="nav-icon">💪</span><span class="nav-label" style="color:#F5C400">تمارين</span></div>
+        <div class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">إحصائيات</span></div>
+        <div class="nav-item"><span class="nav-icon">🍎</span><span class="nav-label">تغذية</span></div>
+        <div class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">حسابي</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">شاشة التمارين</div>
+</div>
+
+<!-- PROGRESS -->
+<div>
+  <div class="phone">
+    <div class="phone-inner" style="display:flex;flex-direction:column">
+      <div class="status-bar"><span class="status-time">9:52</span><div class="status-icons"><span>📶</span><span>🔋</span></div></div>
+      <div class="progress-screen" style="flex:1;overflow:hidden">
+        <div class="prog-header">
+          <div class="prog-title">إحصائياتي</div>
+          <div class="prog-sub">أبريل 2026 • أسبوعي</div>
+        </div>
+        <div class="ring-section">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#1e1e1e" stroke-width="10"/>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#F5C400" stroke-width="10" stroke-dasharray="185 264" stroke-linecap="round"/>
+            </svg>
+            <div class="ring-center"><div class="ring-pct">70%</div><div class="ring-lbl">هدف الأسبوع</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div><div style="color:#888;font-size:9px">تمارين مكتملة</div><div style="color:#fff;font-size:16px;font-weight:700">5 / 7</div></div>
+            <div><div style="color:#888;font-size:9px">مجموع الوقت</div><div style="color:#F5C400;font-size:16px;font-weight:700">3.5h</div></div>
+          </div>
+        </div>
+        <div class="week-chart">
+          <div style="color:#888;font-size:10px;margin-bottom:8px">نشاط الأسبوع</div>
+          <div class="week-bars">
+            <div class="bar-wrap"><div class="bar done" style="height:70%"></div><div class="bar-day">أح</div></div>
+            <div class="bar-wrap"><div class="bar done" style="height:90%"></div><div class="bar-day">إث</div></div>
+            <div class="bar-wrap"><div class="bar done" style="height:50%"></div><div class="bar-day">ثل</div></div>
+            <div class="bar-wrap"><div class="bar active" style="height:80%"></div><div class="bar-day">أر</div></div>
+            <div class="bar-wrap"><div class="bar done" style="height:60%"></div><div class="bar-day">خم</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:20%;background:#1e1e1e"></div><div class="bar-day">جم</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:10%;background:#1e1e1e"></div><div class="bar-day">سب</div></div>
+          </div>
+        </div>
+        <div class="metrics-row">
+          <div class="metric"><div class="metric-icon">🔥</div><div class="metric-val">2.4K</div><div class="metric-lbl">سعرة</div></div>
+          <div class="metric"><div class="metric-icon">👟</div><div class="metric-val">42K</div><div class="metric-lbl">خطوة</div></div>
+          <div class="metric"><div class="metric-icon">⚡</div><div class="metric-val">3.5h</div><div class="metric-lbl">نشاط</div></div>
+        </div>
+        <div class="achievements">
+          <div style="color:#888;font-size:10px;margin-bottom:8px;padding:0 0">🏅 إنجازات حديثة</div>
+          <div class="ach-row">
+            <div class="ach-badge"><div class="ach-emoji">🔥</div><div class="ach-name">14 يوم متواصل</div></div>
+            <div class="ach-badge"><div class="ach-emoji">💪</div><div class="ach-name">أول 50 تمرين</div></div>
+            <div class="ach-badge"><div class="ach-emoji">⚡</div><div class="ach-name">5K خطوة</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span></div>
+        <div class="nav-item"><span class="nav-icon">💪</span><span class="nav-label">تمارين</span></div>
+        <div class="nav-item active"><span class="nav-icon">📊</span><span class="nav-label" style="color:#F5C400">إحصائيات</span></div>
+        <div class="nav-item"><span class="nav-icon">🍎</span><span class="nav-label">تغذية</span></div>
+        <div class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">حسابي</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">شاشة الإحصائيات</div>
+</div>
+
+<!-- NUTRITION -->
+<div>
+  <div class="phone">
+    <div class="phone-inner" style="display:flex;flex-direction:column">
+      <div class="status-bar"><span class="status-time">1:15</span><div class="status-icons"><span>📶</span><span>🔋</span></div></div>
+      <div class="nut-screen" style="flex:1;overflow:hidden">
+        <div class="nut-header">
+          <div class="nut-title">التغذية</div>
+          <div class="nut-date">الأربعاء 14 أبريل</div>
+        </div>
+        <div class="cal-ring">
+          <div style="position:relative;width:56px;height:56px;flex-shrink:0">
+            <svg width="56" height="56" viewBox="0 0 56 56" style="transform:rotate(-90deg)">
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#1e1e1e" stroke-width="7"/>
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#F5C400" stroke-width="7" stroke-dasharray="87 138" stroke-linecap="round"/>
+            </svg>
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+              <div style="color:#F5C400;font-size:11px;font-weight:900">63%</div>
+            </div>
+          </div>
+          <div style="flex:1">
+            <div style="color:#888;font-size:9px">سعرات اليوم</div>
+            <div style="color:#fff;font-size:16px;font-weight:700">1,260 <span style="color:#555;font-size:10px">/ 2,000</span></div>
+            <div style="color:#555;font-size:9px;margin-top:2px">متبقي: 740 سعرة</div>
+          </div>
+        </div>
+        <div class="macro-bars">
+          <div style="color:#888;font-size:10px;margin-bottom:8px">الماكروز</div>
+          <div class="macro-row">
+            <div class="macro-name">بروتين</div>
+            <div class="macro-track"><div class="macro-fill" style="width:70%;background:#F5C400"></div></div>
+            <div class="macro-pct">70%</div>
+          </div>
+          <div class="macro-row">
+            <div class="macro-name">كارب</div>
+            <div class="macro-track"><div class="macro-fill" style="width:55%;background:#888"></div></div>
+            <div class="macro-pct">55%</div>
+          </div>
+          <div class="macro-row">
+            <div class="macro-name">دهون</div>
+            <div class="macro-track"><div class="macro-fill" style="width:40%;background:#555"></div></div>
+            <div class="macro-pct">40%</div>
+          </div>
+        </div>
+        <div class="meals-list">
+          <div style="color:#888;font-size:10px;margin-bottom:8px">وجباتك</div>
+          <div class="meal-item">
+            <div class="meal-emoji">🥚</div>
+            <div class="meal-info"><div class="meal-name">إفطار — بيض وجبن</div><div class="meal-cal">320 سعرة • 8:00 ص</div></div>
+            <div class="meal-time">✓</div>
+          </div>
+          <div class="meal-item">
+            <div class="meal-emoji">🍗</div>
+            <div class="meal-info"><div class="meal-name">غداء — صدور دجاج وأرز</div><div class="meal-cal">580 سعرة • 1:00 م</div></div>
+            <div class="meal-time">✓</div>
+          </div>
+          <div class="add-meal">+ أضف وجبة</div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span></div>
+        <div class="nav-item"><span class="nav-icon">💪</span><span class="nav-label">تمارين</span></div>
+        <div class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">إحصائيات</span></div>
+        <div class="nav-item active"><span class="nav-icon">🍎</span><span class="nav-label" style="color:#F5C400">تغذية</span></div>
+        <div class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">حسابي</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">شاشة التغذية</div>
+</div>
+
+<!-- CHALLENGES -->
+<div>
+  <div class="phone">
+    <div class="phone-inner" style="display:flex;flex-direction:column">
+      <div class="status-bar"><span class="status-time">10:20</span><div class="status-icons"><span>📶</span><span>🔋</span></div></div>
+      <div class="chal-screen" style="flex:1;overflow:hidden">
+        <div class="chal-header">
+          <div style="color:#fff;font-size:16px;font-weight:900">التحديات 🏆</div>
+          <div style="color:#555;font-size:10px">أبريل 2026</div>
+        </div>
+        <div class="chal-banner">
+          <div class="chal-banner-title">تحدي الشهر — 30 يوم نشاط</div>
+          <div class="chal-banner-desc">أكمل 30 يوم متواصل من النشاط وافوز بشارة النخبة</div>
+          <div class="chal-progress">
+            <div class="chal-prog-bar"><div class="chal-prog-fill"></div></div>
+            <div class="chal-prog-label"><span>19 / 30 يوم</span><span>65%</span></div>
+          </div>
+        </div>
+        <div class="badges-row">
+          <div style="color:#888;font-size:10px;margin-bottom:8px">شاراتي</div>
+          <div class="badges-grid">
+            <div class="badge-card earned"><div class="badge-icon">🔥</div><div class="badge-name">14 يوم متواصل</div></div>
+            <div class="badge-card earned"><div class="badge-icon">💪</div><div class="badge-name">50 تمرين</div></div>
+            <div class="badge-card"><div class="badge-icon" style="opacity:.3">👑</div><div class="badge-name" style="color:#333">30 يوم</div></div>
+          </div>
+        </div>
+        <div class="daily-challenges">
+          <div style="color:#888;font-size:10px;margin-bottom:8px">تحديات اليوم</div>
+          <div class="dc-item">
+            <div class="dc-icon">🚶</div>
+            <div class="dc-info"><div class="dc-name">امشي 10,000 خطوة</div><div class="dc-pts">+50 نقطة</div></div>
+            <div class="dc-status done">✓</div>
+          </div>
+          <div class="dc-item">
+            <div class="dc-icon">💧</div>
+            <div class="dc-info"><div class="dc-name">اشرب 2 لتر ماء</div><div class="dc-pts">+30 نقطة</div></div>
+            <div class="dc-status pending">!</div>
+          </div>
+          <div class="dc-item">
+            <div class="dc-icon">🏋️</div>
+            <div class="dc-info"><div class="dc-name">أكمل تمرين اليوم</div><div class="dc-pts">+100 نقطة</div></div>
+            <div class="dc-status pending">!</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span></div>
+        <div class="nav-item"><span class="nav-icon">💪</span><span class="nav-label">تمارين</span></div>
+        <div class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">إحصائيات</span></div>
+        <div class="nav-item"><span class="nav-icon">🍎</span><span class="nav-label">تغذية</span></div>
+        <div class="nav-item active"><span class="nav-icon">🏆</span><span class="nav-label" style="color:#F5C400">تحديات</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">شاشة التحديات</div>
+</div>
+
+<!-- PROFILE -->
+<div>
+  <div class="phone">
+    <div class="phone-inner" style="display:flex;flex-direction:column">
+      <div class="status-bar"><span class="status-time">11:00</span><div class="status-icons"><span>📶</span><span>🔋</span></div></div>
+      <div class="profile-screen" style="flex:1;overflow:hidden">
+        <div class="prof-hero">
+          <div class="prof-avatar"><div class="av-initials">م</div></div>
+          <div class="prof-name">محمد أحمد</div>
+          <div class="prof-meta">عضو منذ يناير 2026 • مستوى: متوسط</div>
+          <div class="prof-stats">
+            <div class="ps-item"><div class="ps-val">14</div><div class="ps-lbl">سلسلة</div></div>
+            <div class="ps-item"><div class="ps-val">52</div><div class="ps-lbl">تمرين</div></div>
+            <div class="ps-item"><div class="ps-val">3</div><div class="ps-lbl">شارات</div></div>
+          </div>
+        </div>
+        <div class="prof-menu">
+          <div class="menu-item">
+            <div class="menu-icon">🎯</div>
+            <div class="menu-text">أهدافي</div>
+            <div class="menu-arrow">›</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-icon">📏</div>
+            <div class="menu-text">بيانات الجسم</div>
+            <div class="menu-arrow">›</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-icon">🔔</div>
+            <div class="menu-text">الإشعارات</div>
+            <div class="menu-arrow">›</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-icon">🌙</div>
+            <div class="menu-text">الوضع الليلي</div>
+            <div style="width:28px;height:16px;background:#F5C400;border-radius:8px;position:relative;"><div style="width:12px;height:12px;background:#000;border-radius:50%;position:absolute;right:2px;top:2px"></div></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-icon">⭐</div>
+            <div class="menu-text">الاشتراك المميز</div>
+            <div style="background:#F5C400;color:#000;font-size:8px;font-weight:700;padding:2px 6px;border-radius:4px">PRO</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-icon">🌐</div>
+            <div class="menu-text">اللغة</div>
+            <div style="color:#555;font-size:10px">العربية</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span></div>
+        <div class="nav-item"><span class="nav-icon">💪</span><span class="nav-label">تمارين</span></div>
+        <div class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">إحصائيات</span></div>
+        <div class="nav-item"><span class="nav-icon">🍎</span><span class="nav-label">تغذية</span></div>
+        <div class="nav-item active"><span class="nav-icon">👤</span><span class="nav-label" style="color:#F5C400">حسابي</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">شاشة البروفايل</div>
+</div>
+
+</div>
+
+<!-- Design System Row -->
+<div style="margin-top:32px;background:#111;border:1px solid #1e1e1e;border-radius:16px;padding:20px">
+  <div style="color:#F5C400;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:16px">DESIGN SYSTEM — 3ASH GYM</div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <div>
+      <div style="color:#555;font-size:9px;margin-bottom:8px">COLOR PALETTE</div>
+      <div style="display:flex;gap:8px">
+        <div style="text-align:center"><div style="width:36px;height:36px;background:#F5C400;border-radius:8px"></div><div style="color:#555;font-size:8px;margin-top:4px">Primary</div></div>
+        <div style="text-align:center"><div style="width:36px;height:36px;background:#111;border:1px solid #222;border-radius:8px"></div><div style="color:#555;font-size:8px;margin-top:4px">Base</div></div>
+        <div style="text-align:center"><div style="width:36px;height:36px;background:#141414;border:1px solid #222;border-radius:8px"></div><div style="color:#555;font-size:8px;margin-top:4px">Card</div></div>
+        <div style="text-align:center"><div style="width:36px;height:36px;background:#1a1400;border:1px solid #F5C40030;border-radius:8px"></div><div style="color:#555;font-size:8px;margin-top:4px">Accent Bg</div></div>
+      </div>
+    </div>
+    <div>
+      <div style="color:#555;font-size:9px;margin-bottom:8px">BUTTONS</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div style="background:#F5C400;color:#000;font-family:'Cairo',sans-serif;font-size:10px;font-weight:700;padding:7px 14px;border-radius:8px">ابدأ الآن</div>
+        <div style="background:#1a1a1a;color:#F5C400;border:1px solid #F5C40040;font-family:'Cairo',sans-serif;font-size:10px;font-weight:700;padding:7px 14px;border-radius:8px">عرض الكل</div>
+        <div style="background:transparent;color:#555;border:1px solid #2a2a2a;font-family:'Cairo',sans-serif;font-size:10px;padding:7px 14px;border-radius:8px">إلغاء</div>
+      </div>
+    </div>
+    <div>
+      <div style="color:#555;font-size:9px;margin-bottom:8px">TYPOGRAPHY</div>
+      <div style="font-family:'Tajawal',sans-serif;color:#fff;font-size:16px;font-weight:900">عاش جيم</div>
+      <div style="font-family:'Cairo',sans-serif;color:#ccc;font-size:12px;font-weight:700">عنوان ثانوي</div>
+      <div style="font-family:'Cairo',sans-serif;color:#666;font-size:10px">نص تفصيلي مساعد</div>
+    </div>
+    <div>
+      <div style="color:#555;font-size:9px;margin-bottom:8px">STATUS BADGES</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div style="background:#F5C40020;color:#F5C400;border:1px solid #F5C40040;font-size:9px;padding:3px 8px;border-radius:4px;font-family:'Cairo',sans-serif">مكتمل ✓</div>
+        <div style="background:#1e1e1e;color:#666;font-size:9px;padding:3px 8px;border-radius:4px;font-family:'Cairo',sans-serif">معلق</div>
+        <div style="background:#2a0000;color:#ff6b6b;border:1px solid #ff3333;font-size:9px;padding:3px 8px;border-radius:4px;font-family:'Cairo',sans-serif">تنبيه</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
